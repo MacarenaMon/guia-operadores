@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Guía Operativa - Llamados</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f6f9;
+}
+
+header {
+    background-color: #1f2937;
+    color: white;
+    padding: 15px 30px;
+    font-size: 20px;
+}
+
+.container {
+    padding: 30px;
+    max-width: 900px;
+    margin: auto;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+.case-button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.case-button:hover {
+    background-color: #1d4ed8;
+}
+
+.case {
+    display: none;
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.back {
+    margin-top: 20px;
+    padding: 10px 15px;
+    background-color: #6b7280;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.section-title {
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+ul {
+    margin-top: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+Guía de llamados de Premios
+</header>
+
+<div class="container">
+
+<div id="menu">
+
+<input type="text" id="search" placeholder="Buscar por palabra clave..." onkeyup="filterCases()">
+
+<button class="case-button" onclick="showCase('facturacion')" data-keywords="factura cobro monto error pago">
+Adhesión al servicio
+</button>
+
+<button class="case-button" onclick="showCase('servicio')" data-keywords="sin servicio caido internet falla tecnico">
+Demora en la entrega
+</button>
+
+<button class="case-button" onclick="showCase('baja')" data-keywords="cancelar baja rescindir finalizar">
+Entrega erronea o en malas condiciones
+</button>
+
+</div>
+
+<div id="facturacion" class="case">
+<h2>Problemas con adhesión al servicio</h2>
+
+<div class="section-title">1️⃣ Sondear</div>
+<ul>
+<li>¿Se adhirió al programa de puntos?</li>
+<li>¿Cuando realizó la adhesión?</li>
+<li>¿Le llegó algun mail de confirmacion?</li>
+<li></li>
+<li></li>
+<li></li>
+
+</ul>
+
+<p>Desde que el cliente solicita adherirse al Programa mesumo, a través de BIP, su perfil puede demorar en aprobarse y darse de alta aproximado de 5 días hábiles, por lo tanto:
+    Si el cliente no puede ingresar a la Web Mesumo o no puede adherirse al programa, debe verificarse si tiene perfil en Siebel.</p>
+
+<div class="section-title">2️⃣ ❌ NO tiene perfil en Siebel: (Desplegable)</div>
+
+<ul>
+    <li>Si la adhesión por BIP fue hace más de 5 días hábiles, 👉 cargar reclamo por CRM.</li>
+    <li>Si la adhesión fue hace menos de 5 días hábiles, 👉 indicarle que aguarde.</li>
+</ul>
+
+
+<div class="section-title">3️⃣ ✅ TIENE perfil en Siebel: (Desplegable)</div>
+<ul>
+<li>Estado EJECUTANDO, pero sin mail registrado 👉 cargar reclamo por CRM.</li>
+<li>Estado ROJO o INACTIVO 👉 cargar reclamo por CRM.</li>
+</ul>
+<p>🚫 Importante: Los reclamos por problemas de adhesión NO se canalizan por APP PREMIOS.
+    Si el cliente ya tuvo un reclamo por CRM o no cuentan con acceso a Siebel, derivar el caso a Programa de Beneficios S1 con la plantilla adjunta (Desplegable).</p>
+
+<div class="section-title">PLANTILLAS</div>
+<ul>
+    <li>Para derivar a S1:</li>
+</ul>
+<p>Para: programadebeneficios@provincianet.com.ar  <br>
+    Asunto: PREMIOS/ NOMBRE Y APELLIDO/ DNI <br>
+    Cuerpo de mail: Plantilla adjunta. <br>
+   <br> 
+   📄 Plantilla: <br>
+    
+    Nombre y Apellido: <br>
+    DNI: <br>
+    Tel de contacto: <br>
+    Mail Mesumo (Siebel): (si tiene registrado) <br>
+    Mail:</p> <br>
+    <br>
+    <ul>
+        <li>Para elevar el reclamo por CRM</li>
+    </ul>
+    <p>Naturaleza:  <br>
+        Submotivo: <br>
+        Motivo: <br>
+       <br> 
+       📄 Plantilla: <br>
+        
+        Nombre y Apellido: <br>
+        DNI: <br>
+        Tel de contacto: <br>
+        Mail Mesumo (Siebel): (si tiene registrado) <br>
+        Mail:</p> <br>
+
+
+
+
+
+<div class="section-title">🚨 Entonces escalar por S1 si:</div>
+<ul>
+<li>El cliente ya tuvo un reclamo por CRM</li>
+<li>No cuentan con acceso a Siebel</li>
+</ul>
+
+<button class="back" onclick="goBack()">Volver</button>
+</div>
+
+<div id="servicio" class="case">
+<h2>Demora en la entrega</h2>
+
+<div class="section-title">1️⃣ Sondear</div>
+<ul>
+<li>¿Cuando realizó el canje?</li>
+<li>¿Que producto canjeo?</li>
+<li>¿Por que medio realizó el canje?</li>
+<li>¿Le llego algún mail de confirmación?</li>
+<li>En caso de Giftcard o Voucher: ¿Recibió algún otro mail aparte de la confirmación del canje?</li>
+<li>En caso de ser tangible: ¿Recibió algún codigo de seguimiento o notificación del correo/proveedor?</li>
+<li>¿Se comunicaron vía telefonica o por whatsapp?</li>
+</ul>
+
+<p>
+
+🚫¡¡Importante!!: Los plazos para elevar la 1ra instancia son:</p>
+
+<ul>
+    <li>Voucher o Giftcard: a partir de las 48hs de realizado el canje</li>
+<li>Tangible: A partir de los 7 días posteriores al canje</li>
+</ul>
+
+<p>Y los plazos de entrega son:</p>
+<ul>
+    <li>Voucher o Giftcard: 5 días hábiles</li>
+    <li>Tangible: 10 días hábiles</li>
+</ul><br>
+
+<h3>😎Entonces si el cliente manifiesta que no recibió su premio dentro de los plazos estimados, se procede con el protocolo: </h3>
+
+<div class="section-title">2️⃣ Primera instancia- Plazo de respuesta: 48 hs hábiles </div>
+<p>✅App Premios: CONSULTA > POR PREMIOS > OTROS > DERIVAR <br> <br>
+    📄 PLANTILLA TANGIBLE: <br> <br>
+
+NOMBRE Y APELLIDO COMPLETO: <br>
+TIPO Y NÚMERO DE DOCUMENTO: <br>
+DIRECCIÓN: <br>
+LOCALIDAD: <br>
+CÓDIGO POSTAL: <br>
+TELÉFONO DE CONTACTO: <br>
+CORREO ELECTRÓNICO: <br>
+PREMIO (nombre del producto): <br>
+TELÉFONO ALTERNATIVO: <br>
+CÓDIGO DE PRODUCTO: <br>
+FECHA DE CANJE (Verificar en SIEBEL): <br>
+ENTRE CALLES: <br>
+QUIÉN RECIBE: <br>
+PROVEEDOR: <br>
+DELIVERY: <br>
+COMENTARIO: <br>
+</p>
+
+<p>📄 PLANTILLA GIFCARD/VOUCHER: <br> <br>
+
+    NOMBRE Y APELLIDO COMPLETO: <br>
+    TIPO Y NÚMERO DE DOCUMENTO: <br>
+    TELÉFONO DE CONTACTO: <br>
+    CORREO ELECTRÓNICO: <br>
+    CORREO ELECTRÓNICO ALTERNATIVO: <br>
+    PREMIO (nombre del producto): <br>
+    TELÉFONO ALTERNATIVO: <br>
+    CÓDIGO DE PRODUCTO: <br>
+    FECHA DE CANJE (Verificar en SIEBEL): <br>
+    QUIÉN RECIBE: <br>
+    PROVEEDOR: <br>
+    DELIVERY: <br>
+    COMENTARIO:</p>
+
+<div class="section-title">3️⃣ Segunda instancia -Plazo de respuesta: 96 hs hábiles</div>
+<P>✅App Premios: RECLAMO > REDENCIÓN > DEMORA EN LA ENTREGA > DERIVAR <br> <br> 
+    📄 PLANTILLA TANGIBLE: <br> <br>
+
+    NOMBRE Y APELLIDO COMPLETO: <br>
+    TIPO Y NÚMERO DE DOCUMENTO: <br>
+    DIRECCIÓN: <br>
+    LOCALIDAD: <br>
+    CÓDIGO POSTAL: <br>
+    TELÉFONO DE CONTACTO: <br>
+    CORREO ELECTRÓNICO: <br>
+    PREMIO (nombre del producto): <br>
+    TELÉFONO ALTERNATIVO: <br>
+    CÓDIGO DE PRODUCTO: <br>
+    FECHA DE CANJE (Verificar en SIEBEL): <br>
+    ENTRE CALLES: <br>
+    QUIÉN RECIBE: <br>
+    PROVEEDOR: <br>
+    DELIVERY: <br>
+    COMENTARIO: <br>
+    </p>
+    
+    <p>📄 PLANTILLA GIFCARD/VOUCHER: <br> <br>
+    
+        NOMBRE Y APELLIDO COMPLETO: <br>
+        TIPO Y NÚMERO DE DOCUMENTO: <br>
+        TELÉFONO DE CONTACTO: <br>
+        CORREO ELECTRÓNICO: <br>
+        CORREO ELECTRÓNICO ALTERNATIVO: <br>
+        PREMIO (nombre del producto): <br>
+        TELÉFONO ALTERNATIVO: <br>
+        CÓDIGO DE PRODUCTO: <br>
+        FECHA DE CANJE (Verificar en SIEBEL): <br>
+        QUIÉN RECIBE: <br>
+        PROVEEDOR: <br>
+        DELIVERY: <br>
+        COMENTARIO:
+</P>
+
+
+<div class="section-title">4️⃣ Tercera instancia- Plazo de respuesta (reclamo): 96 hs hábiles</div>
+<P>
+    ✅App Premios: RECLAMO > REDENCIÓN > DEMORA EN LA ENTREGA > DERIVAR <br> 
+    🎯Cargar el reclamo y derivar el caso por mail a: programadebeneficios@provincianet.com.ar. El asunto obligatorio al derivar el caso: PREMIOS / NOMBRE Y APELLIDO / DNI. <br> <br>
+
+    📄 PLANTILLA TANGIBLE: <br> <br>
+
+    NOMBRE Y APELLIDO COMPLETO: <br>
+    TIPO Y NÚMERO DE DOCUMENTO: <br>
+    DIRECCIÓN: <br>
+    LOCALIDAD: <br>
+    CÓDIGO POSTAL: <br>
+    TELÉFONO DE CONTACTO: <br>
+    CORREO ELECTRÓNICO: <br>
+    PREMIO (nombre del producto): <br>
+    TELÉFONO ALTERNATIVO: <br>
+    CÓDIGO DE PRODUCTO: <br>
+    FECHA DE CANJE (Verificar en SIEBEL): <br>
+    ENTRE CALLES: <br>
+    QUIÉN RECIBE: <br>
+    PROVEEDOR: <br>
+    DELIVERY: <br>
+    COMENTARIO: <br>
+    </p>
+    
+    <p>📄 PLANTILLA GIFCARD/VOUCHER: <br> <br>
+    
+        NOMBRE Y APELLIDO COMPLETO: <br>
+        TIPO Y NÚMERO DE DOCUMENTO: <br>
+        TELÉFONO DE CONTACTO: <br>
+        CORREO ELECTRÓNICO: <br>
+        CORREO ELECTRÓNICO ALTERNATIVO: <br>
+        PREMIO (nombre del producto): <br>
+        TELÉFONO ALTERNATIVO: <br>
+        CÓDIGO DE PRODUCTO: <br>
+        FECHA DE CANJE (Verificar en SIEBEL): <br>
+        QUIÉN RECIBE: <br>
+        PROVEEDOR: <br>
+        DELIVERY: <br>
+        COMENTARIO:
+</P>
+
+<div class="section-title">🚨 Entonces escalar por S1 sí:</div>
+<ul>
+<li>Es la 3ra instancia del reclamo</li>
+<li>O en caso que el/la TT posea algun problema para recibir - EJ: se va de vacaciones</li>
+</ul>
+
+<button class="back" onclick="goBack()">Volver</button>
+</div>
+
+<div id="baja" class="case">
+<h2>Solicitud de Baja</h2>
+
+<div class="section-title">1️⃣ Validar</div>
+<ul>
+<li>Confirmar identidad</li>
+<li>Motivo de baja</li>
+</ul>
+
+<div class="section-title">2️⃣ Retención</div>
+<ul>
+<li>Ofrecer promoción vigente</li>
+<li>Consultar motivo principal</li>
+</ul>
+
+<div class="section-title">3️⃣ Acción</div>
+<ul>
+<li>Gestionar solicitud en sistema</li>
+<li>Informar plazo de impacto</li>
+</ul>
+
+<button class="back" onclick="goBack()">Volver</button>
+</div>
+
+</div>
+
+<script>
+function showCase(id) {
+    document.getElementById("menu").style.display = "none";
+    document.getElementById(id).style.display = "block";
+}
+
+function goBack() {
+    document.querySelectorAll(".case").forEach(c => c.style.display = "none");
+    document.getElementById("menu").style.display = "block";
+}
+
+function filterCases() {
+    let input = document.getElementById("search").value.toLowerCase();
+    let buttons = document.querySelectorAll(".case-button");
+
+    buttons.forEach(btn => {
+        let text = btn.textContent.toLowerCase();
+        let keywords = btn.getAttribute("data-keywords");
+
+        if (text.includes(input) || keywords.includes(input)) {
+            btn.style.display = "block";
+        } else {
+            btn.style.display = "none";
+        }
+    });
+}
+</script>
+
+</body>
+</html>
